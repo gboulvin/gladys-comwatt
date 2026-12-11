@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Comwatt integration, created from the Gladys JavaScript template.
+- Comwatt integration: reads the Comwatt cloud (go.comwatt.com) and exposes production, consumption, grid injection and grid draw as power sensors.
+- Scene triggers "Solar surplus started" and "Grid draw started", scene action "Refresh Comwatt data", dashboard widget "Solar energy", and a "Test the connection" button.
+- Manifest texts and documentation in English, French, German and Spanish; France-only (`countries`), cloud transport.
+
+### Changed
+
+- Checked the SDK: `@gladysassistant/integration-sdk` 0.16.1 is already the latest version.
+
+### Removed
+
+- Demo devices, the Open-Meteo example and their tests, manifest entries and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-comwatt/commits/main

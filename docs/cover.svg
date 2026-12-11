@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3d5c"/>
+      <stop offset="1" stop-color="#14688f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <g transform="translate(400 190)" stroke="#ffc928" stroke-width="12" stroke-linecap="round">
+    <circle r="52" fill="#ffc928" stroke="none"/>
+    <line x1="0" y1="-80" x2="0" y2="-104"/><line x1="0" y1="80" x2="0" y2="104"/>
+    <line x1="-80" y1="0" x2="-104" y2="0"/><line x1="80" y1="0" x2="104" y2="0"/>
+    <line x1="-57" y1="-57" x2="-74" y2="-74"/><line x1="57" y1="-57" x2="74" y2="-74"/>
+    <line x1="-57" y1="57" x2="-74" y2="74"/><line x1="57" y1="57" x2="74" y2="74"/>
+  </g>
+  <path d="M120 330 L680 330 L640 420 L160 420 Z" fill="#1d1d1b" stroke="#8fd3f4" stroke-width="4"/>
+  <g stroke="#8fd3f4" stroke-width="3">
+    <line x1="253" y1="330" x2="240" y2="420"/><line x1="347" y1="330" x2="333" y2="420"/>
+    <line x1="440" y1="330" x2="427" y2="420"/><line x1="533" y1="330" x2="520" y2="420"/>
+    <line x1="140" y1="375" x2="660" y2="375"/>
+  </g>
+  <text x="400" y="490" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700" fill="#ffffff" text-anchor="middle">Comwatt</text>
+</svg>
