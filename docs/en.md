@@ -1,20 +1,25 @@
 # Comwatt
 
-Gestionnaire d'énergie solaire français Comwatt
+Comwatt solar energy manager (France): production, consumption and grid flows read from the Comwatt cloud.
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Comwatt** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+In Gladys, open **Integrations**, then the external integrations store, search for **Comwatt** and click **Install**.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Enter the **e-mail** and **password** of your Comwatt account (go.comwatt.com), then use **Test the connection**. The refresh interval is 5 minutes by default (1 minute minimum). Data comes from the Comwatt cloud, so an Internet connection is required. The service is available in France only. It relies on the web API of go.comwatt.com, which is not officially documented and may change.
 
-## Usage
+## Devices
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Open **Discovery** and add your Comwatt box. It exposes four power sensors in watts: solar production, home consumption, power injected into the grid and power drawn from it.
+
+## Scenes and dashboards
+
+- **Trigger** _Solar surplus started_: 50 W or more are now injected into the grid. Variables: `production`, `consumption`, `injection`, `draw`.
+- **Trigger** _Grid draw started_: the home now draws 50 W or more from the grid. Same variables.
+- **Action** _Refresh Comwatt data_: reads the cloud now and returns the four values as outputs.
+- **Widget** _Solar energy_: live production, consumption, injection and draw, plus gauges for autonomy and self-consumption, and a refresh button.
 
 ## Help
 

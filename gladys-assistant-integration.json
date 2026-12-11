@@ -3,79 +3,88 @@
   "type": "device",
   "name": "Comwatt",
   "description": {
-    "en": "Gestionnaire d'énergie solaire français Comwatt",
-    "fr": "Intégration Comwatt pour Gladys Assistant.",
-    "de": "Comwatt-Integration für Gladys Assistant.",
-    "es": "Integración de Comwatt para Gladys Assistant."
+    "en": "Comwatt solar energy manager: production, consumption and grid flows",
+    "fr": "Gestionnaire solaire Comwatt : production, consommation et échanges avec le réseau",
+    "de": "Comwatt-Solarmanager: Erzeugung, Verbrauch und Netzaustausch",
+    "es": "Gestor solar Comwatt: producción, consumo e intercambio con la red"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-comwatt:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-comwatt/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
+  "countries": ["FR"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the e-mail and password of your Comwatt account (go.comwatt.com). Data is read from the Comwatt cloud.",
+        "fr": "Saisissez l'e-mail et le mot de passe de votre compte Comwatt (go.comwatt.com). Les données viennent du cloud Comwatt.",
+        "de": "Geben Sie E-Mail und Passwort Ihres Comwatt-Kontos (go.comwatt.com) ein. Die Daten stammen aus der Comwatt-Cloud.",
+        "es": "Introduzca el correo y la contraseña de su cuenta Comwatt (go.comwatt.com). Los datos vienen de la nube de Comwatt."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://go.comwatt.com",
+          "label": {
+            "en": "Comwatt portal",
+            "fr": "Portail Comwatt",
+            "de": "Comwatt-Portal",
+            "es": "Portal Comwatt"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Comwatt cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud Comwatt, en secondes (une minute minimum).",
+        "de": "Wie oft die Comwatt-Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube Comwatt, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +94,235 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "surplus_started",
+      "label": {
+        "en": "Solar surplus started",
+        "fr": "Surplus solaire démarré",
+        "de": "Solarüberschuss beginnt",
+        "es": "Excedente solar iniciado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Power is now injected into the grid (50 W or more).",
+        "fr": "De la puissance est maintenant injectée sur le réseau (50 W ou plus).",
+        "de": "Es wird nun Leistung ins Netz eingespeist (ab 50 W).",
+        "es": "Ahora se inyecta potencia a la red (50 W o más)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Box",
+            "fr": "Box",
+            "de": "Box",
+            "es": "Caja"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "production",
+          "type": "number",
+          "label": {
+            "en": "Production (W)",
+            "fr": "Production (W)",
+            "de": "Erzeugung (W)",
+            "es": "Producción (W)"
+          }
+        },
+        {
+          "key": "consumption",
+          "type": "number",
+          "label": {
+            "en": "Consumption (W)",
+            "fr": "Consommation (W)",
+            "de": "Verbrauch (W)",
+            "es": "Consumo (W)"
+          }
+        },
+        {
+          "key": "injection",
+          "type": "number",
+          "label": {
+            "en": "Injection (W)",
+            "fr": "Injection (W)",
+            "de": "Einspeisung (W)",
+            "es": "Inyección (W)"
+          }
+        },
+        {
+          "key": "draw",
+          "type": "number",
+          "label": {
+            "en": "Grid draw (W)",
+            "fr": "Soutirage (W)",
+            "de": "Netzbezug (W)",
+            "es": "Consumo de red (W)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "grid_draw_started",
+      "label": {
+        "en": "Grid draw started",
+        "fr": "Soutirage réseau démarré",
+        "de": "Netzbezug beginnt",
+        "es": "Consumo de red iniciado"
+      },
+      "description": {
+        "en": "The home now draws power from the grid (50 W or more).",
+        "fr": "La maison soutire maintenant de la puissance du réseau (50 W ou plus).",
+        "de": "Das Haus bezieht nun Leistung aus dem Netz (ab 50 W).",
+        "es": "La casa consume ahora potencia de la red (50 W o más)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Box",
+            "fr": "Box",
+            "de": "Box",
+            "es": "Caja"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "production",
+          "type": "number",
+          "label": {
+            "en": "Production (W)",
+            "fr": "Production (W)",
+            "de": "Erzeugung (W)",
+            "es": "Producción (W)"
+          }
+        },
+        {
+          "key": "consumption",
+          "type": "number",
+          "label": {
+            "en": "Consumption (W)",
+            "fr": "Consommation (W)",
+            "de": "Verbrauch (W)",
+            "es": "Consumo (W)"
+          }
+        },
+        {
+          "key": "injection",
+          "type": "number",
+          "label": {
+            "en": "Injection (W)",
+            "fr": "Injection (W)",
+            "de": "Einspeisung (W)",
+            "es": "Inyección (W)"
+          }
+        },
+        {
+          "key": "draw",
+          "type": "number",
+          "label": {
+            "en": "Grid draw (W)",
+            "fr": "Soutirage (W)",
+            "de": "Netzbezug (W)",
+            "es": "Consumo de red (W)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_data",
+      "label": {
+        "en": "Refresh Comwatt data",
+        "fr": "Rafraîchir les données Comwatt",
+        "de": "Comwatt-Daten aktualisieren",
+        "es": "Actualizar datos de Comwatt"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the Comwatt cloud now and return the current power flows.",
+        "fr": "Lit le cloud Comwatt maintenant et renvoie les flux de puissance actuels.",
+        "de": "Liest die Comwatt-Cloud jetzt und liefert die aktuellen Leistungsflüsse.",
+        "es": "Lee la nube Comwatt ahora y devuelve los flujos de potencia actuales."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "production",
+          "type": "number",
+          "label": {
+            "en": "Production (W)",
+            "fr": "Production (W)",
+            "de": "Erzeugung (W)",
+            "es": "Producción (W)"
+          }
+        },
+        {
+          "key": "consumption",
+          "type": "number",
+          "label": {
+            "en": "Consumption (W)",
+            "fr": "Consommation (W)",
+            "de": "Verbrauch (W)",
+            "es": "Consumo (W)"
+          }
+        },
+        {
+          "key": "injection",
+          "type": "number",
+          "label": {
+            "en": "Injection (W)",
+            "fr": "Injection (W)",
+            "de": "Einspeisung (W)",
+            "es": "Inyección (W)"
+          }
+        },
+        {
+          "key": "draw",
+          "type": "number",
+          "label": {
+            "en": "Grid draw (W)",
+            "fr": "Soutirage (W)",
+            "de": "Netzbezug (W)",
+            "es": "Consumo de red (W)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "energy_status",
+      "label": {
+        "en": "Solar energy",
+        "fr": "Énergie solaire",
+        "de": "Solarenergie",
+        "es": "Energía solar"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live production, consumption, grid flows, autonomy and self-consumption.",
+        "fr": "Production, consommation, échanges réseau, autonomie et autoconsommation en direct.",
+        "de": "Erzeugung, Verbrauch, Netzaustausch, Autarkie und Eigenverbrauch live.",
+        "es": "Producción, consumo, red, autonomía y autoconsumo en directo."
+      },
+      "icon": "sun",
+      "action_timeout_seconds": 30
     }
   ]
 }
