@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
 ### Added
 
 - Comwatt integration: reads the Comwatt cloud (go.comwatt.com) and exposes production, consumption, grid injection and grid draw as power sensors.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - Demo devices, the Open-Meteo example and their tests, manifest entries and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-comwatt/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-comwatt/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-comwatt/releases/tag/v1.1.0
