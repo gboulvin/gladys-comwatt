@@ -105,3 +105,11 @@ test('config: defaults match the manifest and types are forced', () => {
 });
 
 export { fakeCloud };
+
+test('every Comwatt request carries a deadline', async () => {
+  const { fetchImpl, calls } = fakeCloud();
+  const client = new ComwattClient({ username: 'a', password: 'b', fetchImpl });
+  await client.getSnapshot(12);
+  assert.ok(calls.length >= 2);
+  for (const { options } of calls) assert.ok(options.signal instanceof AbortSignal);
+});

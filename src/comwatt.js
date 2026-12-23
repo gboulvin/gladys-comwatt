@@ -12,6 +12,10 @@ import { createHash } from 'node:crypto';
 
 export const COMWATT_BASE_URL = 'https://go.comwatt.com/api';
 
+// `fetch` alone waits up to 5 minutes for a silent server: every request gives
+// up after this deadline instead.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 // Fixed salt of the Comwatt web app: the API expects the password hashed so.
 const hashPassword = (password) =>
   createHash('sha256').update(`jbjaonfusor_${password}_4acuttbuik9`).digest('hex');
@@ -63,6 +67,7 @@ export class ComwattClient {
         username: this.username,
         password: hashPassword(this.password),
       }),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) {
       throw new Error(`Comwatt authentication failed (HTTP ${response.status})`);
@@ -78,6 +83,7 @@ export class ComwattClient {
     }
     const response = await this.fetchImpl(`${this.baseUrl}${path}`, {
       headers: { Cookie: this.cookie, Accept: 'application/json' },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if ((response.status === 401 || response.status === 403) && retry) {
       this.cookie = null;
